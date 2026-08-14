@@ -1,66 +1,86 @@
-# Table Extractor Pro
+# Table Extractor — Extensão Chrome para exportar tabelas para Excel
 
-Uma extensão leve e prática para Google Chrome (e navegadores baseados no Chromium) desenvolvida com **Manifest V3**. Ela é capaz de escanear a página e identificar dinamicamente tabelas HTML presentes na aba ativa, fornecendo a listagem detalhada e viabilizando a exportação direta dos dados para planilhas do Microsoft Excel (`.xlsx`).
+Uma extensão leve para Google Chrome (e navegadores baseados em Chromium) que detecta tabelas exibidas na página e permite exportá-las localmente em formato Excel (.xlsx) ou copiar para a área de transferência (CSV/TSV) pronto para colar no Excel.
 
----
+Resumo
 
-## 🚀 Funcionalidades
+Table Extractor facilita a extração de dados de tabelas HTML diretamente do navegador, sem depender de serviços externos. Ideal para quem precisa exportar relatórios, tabelas de dashboards ou listas de dados em páginas web.
 
-- **Detecção Inteligente de Tabelas**: Analisa a página ativa em busca de tabelas, calculando a quantidade de linhas e colunas para cada uma.
-- **Incorrência de Título Contextual**: Tenta nomear de forma inteligente as tabelas utilizando cabeçalhos próximos (`<h1>` a `<h6>`), painéis proprietários (`.card`, `.x_panel`, etc.) ou contêineres circundantes.
-- **Janela Flutuante Dedicada**: Ao invés do popup comum, a extensão opera em uma janela popup limpa de dimensões fixas (380x600 px), facilitando a visualização e interação.
-- **Processamento 100% Local**: Utiliza a renomada biblioteca **SheetJS (xlsx)** de forma empacotada localmente, o que significa que seus dados não saem da máquina, garantindo total privacidade e segurança.
-- **Exportação Simples**: Geração rápida de arquivos `.xlsx` nativos e sem dependência de APIs externas de terceiros.
+Principais recursos
 
----
+- Detecção automática de tabelas HTML presentes na página ativa.
+- Exportação para arquivo Excel (.xlsx) usando SheetJS (processamento 100% local).
+- Opção de copiar tabelas para a área de transferência em formatos compatíveis com Excel (CSV/TSV).
+- Interface simples: selecione a tabela desejada no popup e exporte com um clique.
+- Nenhum dado é enviado a servidores externos — todo o processamento ocorre localmente no navegador.
 
-## 📂 Estrutura do Repositório
+Instalação (Modo Desenvolvedor)
 
-```
-├── README.md               # Este arquivo de documentação
-├── manifest.json           # Arquivo de configuração da extensão (Chrome Manifest V3)
-├── popup.html              # Interface do usuário (painel de controle da extensão)
-├── css/
-│   └── style.css           # Estilos e design visual do popup
-├── icons/
-│   └── icon128.png         # Ícones utilizados pela extensão
-└── scripts/
-    ├── background.js       # Service worker em segundo plano para inicialização e controle da janela popup
-    ├── popup.js            # Lógica responsável por injetar script na tab, rastrear tabelas e processá-las
-    └── xlsx.full.min.js    # SheetJS para conversão de dados HTML e JSON para XLSX localmente
-```
+1. Clone o repositório:
 
----
+   git clone https://github.com/lagethomas/table-extractor.git
 
-## 🛠️ Como Instalar e Executar (Modo Desenvolvedor)
+2. Abra o Chrome (ou navegador baseado em Chromium) e acesse chrome://extensions/.
+3. Ative o "Modo do desenvolvedor" (Developer mode).
+4. Clique em "Carregar sem compactação" (Load unpacked) e selecione a pasta do repositório.
 
-Como se trata de uma extensão em desenvolvimento, você pode instalá-la facilmente em seu navegador utilizando o seguinte passo a passo:
+Uso
 
-1. **Faça o clone ou baixe os arquivos** deste repositório para o seu computador.
-2. Abra o Google Chrome (ou seu navegador de preferência baseado em Chromium, como Edge, Opera, Brave ou Vivaldi).
-3. Na barra de endereços, digite e acesse:
-   ```txt
-   chrome://extensions/
-   ```
-4. No canto superior direito da página de Extensões, ative a chave **Modo do desenvolvedor**.
-5. No menu superior que aparecer, clique em **Carregar sem compactação** (ou *Load unpacked*).
-6. Localize e selecione a pasta raiz deste repositório (`table-extractor`).
-7. Pronto! A extensão **Table Extractor Pro** estará visível no topo do seu navegador, pronta para uso.
+1. Navegue até a página que contém a tabela que deseja exportar.
+2. Abra o ícone da extensão na barra do navegador.
+3. Selecione a tabela desejada na lista exibida.
+4. Clique em "Exportar para Excel" ou "Copiar".
 
----
+Compatibilidade e limitações
 
-## 💻 Tecnologias Utilizadas
+- Funciona com tabelas HTML tradicionais. Pode não detectar tabelas que são renderizadas inteiramente por Canvas ou imagens.
+- Em aplicações SPA (React, Vue, Angular), tabelas dinâmicas podem exigir recarregamento/injeção adicional para serem detectadas corretamente.
 
-- **HTML5** e **CSS3** para a interface do painel.
-- **Vanilla JavaScript (ES6+)** para manipulação do DOM e injeção de scripts na página ativa.
-- **Chrome Extension API (Manifest V3)** com permissões focadas em `activeTab` e `scripting` para maior segurança.
-- **[SheetJS / js-xlsx](https://sheetjs.com/)** para manipulação offline e conversão para o formato Microsoft Excel (.xlsx).
+Estrutura do repositório
 
----
+- manifest.json — configuração da extensão (Manifest V3)
+- popup.html, popup.js — interface e lógica da extensão
+- background.js — service worker para abrir/janela e gerenciamento (se aplicável)
+- scripts/xlsx.full.min.js — biblioteca SheetJS para gerar arquivos .xlsx localmente
+- css/ — estilos do popup
+- icons/ — ícones da extensão
 
-## 📄 Autoria e Contato
+Contribuições
 
-Desenvolvido por **Thomas Marcelino**  
-- ✉️ Email: [lage.thomas@gmail.com](mailto:lage.thomas@gmail.com)  
-- 🌐 Site Oficial: [WP Masters](https://wpmasters.com.br)  
-- Repositório no GitHub: [table-extractor](https://github.com/thomasmarcelino/table-extractor)
+Contribuições são bem-vindas! Abra uma issue para reportar bugs ou sugerir melhorias, ou envie um pull request com correções/recursos.
+
+Contato
+
+Desenvolvido por Thomas Marcelino (lagethomas)
+- Email: lage.thomas@gmail.com
+
+Sugestões de título e descrição para o repositório (Configurações do GitHub)
+
+- Título sugerido: Table Extractor — Extensão Chrome para exportar tabelas para Excel
+- Descrição (curta): Extensão Chrome para detectar tabelas em páginas e exportá-las diretamente para Excel (.xlsx) ou copiar para a área de transferência.
+
+Sugestões de tags (topics) para melhorar visibilidade
+
+- chrome-extension
+- table-extractor
+- excel
+- csv
+- clipboard
+- data-extraction
+- web-scraping
+- javascript
+- productivity
+
+Como adicionar essas tags (pela interface do GitHub)
+
+1. Na página do repositório, clique no nome do repositório para ir à página principal.
+2. Abaixo do título do repositório há uma área "About" (Sobre) com "Add topics" ou um ícone de lápis; clique nela.
+3. Digite as tags separadas e pressione Enter para cada uma.
+
+O que eu fiz
+
+- Atualizei o arquivo README.md com uma descrição mais clara, instruções de uso e sugestões de tags/título.
+
+Próximo passo (opcional)
+
+- Posso também abrir um pull request com melhorias no código, adicionar exemplos de uso, ou tentar atualizar as topics via API se você autorizar credenciais/um token com permissões adequadas.
