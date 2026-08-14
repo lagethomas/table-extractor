@@ -1,3 +1,5 @@
+![Table Extractor Icon](./icons/icon128.png)
+
 # Table Extractor — Extensão Chrome para exportar tabelas para Excel
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![GitHub issues](https://img.shields.io/github/issues/lagethomas/table-extractor)](https://github.com/lagethomas/table-extractor/issues) [![Repo size](https://img.shields.io/github/repo-size/lagethomas/table-extractor)](https://github.com/lagethomas/table-extractor)
@@ -20,6 +22,25 @@ Recursos principais
 - Opção de copiar tabelas para a área de transferência em formatos compatíveis com Excel (CSV/TSV).
 - Interface simples: selecione a tabela desejada no popup e exporte com um clique.
 - Privacidade: nenhum dado é enviado a servidores externos — tudo roda no seu navegador.
+
+Estrutura do repositório (hierarquia)
+
+```
+table-extractor/
+├── README.md               # Documentação do projeto (este arquivo)
+├── manifest.json           # Configuração da extensão (Manifest V3)
+├── popup.html              # Interface do usuário (painel de controle da extensão)
+├── css/
+│   └── style.css           # Estilos do popup
+├── icons/
+│   └── icon128.png         # Ícones utilizados pela extensão (mostrado acima)
+├── scripts/
+│   ├── background.js       # Service worker em segundo plano
+│   ├── popup.js            # Lógica de detecção e exportação de tabelas
+│   └── xlsx.full.min.js    # SheetJS para conversão para XLSX
+└── samples/
+    └── demo.html           # Página de exemplo para testes locais
+```
 
 Instalação (Modo Desenvolvedor)
 
@@ -46,16 +67,6 @@ Compatibilidade e limitações
 
 - Funciona com tabelas HTML tradicionais. Pode não detectar tabelas que são renderizadas inteiramente por Canvas ou imagens.
 - Em aplicações SPA (React, Vue, Angular), tabelas dinâmicas podem exigir recarregamento/injeção adicional para serem detectadas corretamente.
-
-Estrutura do repositório
-
-- manifest.json — configuração da extensão (Manifest V3)
-- popup.html, popup.js — interface e lógica da extensão
-- background.js — service worker para comportamento em segundo plano (se aplicável)
-- scripts/xlsx.full.min.js — biblioteca SheetJS para gerar arquivos .xlsx localmente
-- css/ — estilos do popup
-- icons/ — ícones da extensão
-- samples/ — páginas de exemplo para testar a extração de tabelas
 
 Contribuições
 
@@ -85,7 +96,3 @@ Este projeto está licenciado sob a Licença MIT — veja o arquivo LICENSE para
 Autores
 
 Desenvolvido por Thomas Marcelino (lagethomas) — Email: lage.thomas@gmail.com
-
-CHANGELOG
-
-Veja CHANGELOG.md para histórico de alterações.
