@@ -1,18 +1,25 @@
 # Table Extractor — Extensão Chrome para exportar tabelas para Excel
 
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![GitHub issues](https://img.shields.io/github/issues/lagethomas/table-extractor)](https://github.com/lagethomas/table-extractor/issues) [![Repo size](https://img.shields.io/github/repo-size/lagethomas/table-extractor)](https://github.com/lagethomas/table-extractor)
+
 Uma extensão leve para Google Chrome (e navegadores baseados em Chromium) que detecta tabelas exibidas na página e permite exportá-las localmente em formato Excel (.xlsx) ou copiar para a área de transferência (CSV/TSV) pronto para colar no Excel.
 
 Resumo
 
 Table Extractor facilita a extração de dados de tabelas HTML diretamente do navegador, sem depender de serviços externos. Ideal para quem precisa exportar relatórios, tabelas de dashboards ou listas de dados em páginas web.
 
-Principais recursos
+Demonstração rápida
+
+- Abra samples/demo.html no navegador para testar um exemplo de tabela local.
+- Instale a extensão em modo desenvolvedor e use-a em qualquer página com tabelas HTML.
+
+Recursos principais
 
 - Detecção automática de tabelas HTML presentes na página ativa.
 - Exportação para arquivo Excel (.xlsx) usando SheetJS (processamento 100% local).
 - Opção de copiar tabelas para a área de transferência em formatos compatíveis com Excel (CSV/TSV).
 - Interface simples: selecione a tabela desejada no popup e exporte com um clique.
-- Nenhum dado é enviado a servidores externos — todo o processamento ocorre localmente no navegador.
+- Privacidade: nenhum dado é enviado a servidores externos — tudo roda no seu navegador.
 
 Instalação (Modo Desenvolvedor)
 
@@ -31,6 +38,10 @@ Uso
 3. Selecione a tabela desejada na lista exibida.
 4. Clique em "Exportar para Excel" ou "Copiar".
 
+Exemplo de uso com JavaScript (API interna)
+
+Se quiser ajustar o comportamento ou integrar em testes, consulte os scripts em scripts/ e teste com samples/demo.html.
+
 Compatibilidade e limitações
 
 - Funciona com tabelas HTML tradicionais. Pode não detectar tabelas que são renderizadas inteiramente por Canvas ou imagens.
@@ -40,26 +51,17 @@ Estrutura do repositório
 
 - manifest.json — configuração da extensão (Manifest V3)
 - popup.html, popup.js — interface e lógica da extensão
-- background.js — service worker para abrir/janela e gerenciamento (se aplicável)
+- background.js — service worker para comportamento em segundo plano (se aplicável)
 - scripts/xlsx.full.min.js — biblioteca SheetJS para gerar arquivos .xlsx localmente
 - css/ — estilos do popup
 - icons/ — ícones da extensão
+- samples/ — páginas de exemplo para testar a extração de tabelas
 
 Contribuições
 
 Contribuições são bem-vindas! Abra uma issue para reportar bugs ou sugerir melhorias, ou envie um pull request com correções/recursos.
 
-Contato
-
-Desenvolvido por Thomas Marcelino (lagethomas)
-- Email: lage.thomas@gmail.com
-
-Sugestões de título e descrição para o repositório (Configurações do GitHub)
-
-- Título sugerido: Table Extractor — Extensão Chrome para exportar tabelas para Excel
-- Descrição (curta): Extensão Chrome para detectar tabelas em páginas e exportá-las diretamente para Excel (.xlsx) ou copiar para a área de transferência.
-
-Sugestões de tags (topics) para melhorar visibilidade
+Sugestões de tags (topics) para o GitHub
 
 - chrome-extension
 - table-extractor
@@ -71,16 +73,19 @@ Sugestões de tags (topics) para melhorar visibilidade
 - javascript
 - productivity
 
-Como adicionar essas tags (pela interface do GitHub)
+Como adicionar as tags
 
-1. Na página do repositório, clique no nome do repositório para ir à página principal.
-2. Abaixo do título do repositório há uma área "About" (Sobre) com "Add topics" ou um ícone de lápis; clique nela.
-3. Digite as tags separadas e pressione Enter para cada uma.
+1. Vá para a página do repositório no GitHub.
+2. Clique no lápis (Edit) na área "About" e adicione os topics sugeridos.
 
-O que eu fiz
+Licença
 
-- Atualizei o arquivo README.md com uma descrição mais clara, instruções de uso e sugestões de tags/título.
+Este projeto está licenciado sob a Licença MIT — veja o arquivo LICENSE para detalhes.
 
-Próximo passo (opcional)
+Autores
 
-- Posso também abrir um pull request com melhorias no código, adicionar exemplos de uso, ou tentar atualizar as topics via API se você autorizar credenciais/um token com permissões adequadas.
+Desenvolvido por Thomas Marcelino (lagethomas) — Email: lage.thomas@gmail.com
+
+CHANGELOG
+
+Veja CHANGELOG.md para histórico de alterações.
