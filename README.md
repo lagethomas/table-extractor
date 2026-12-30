@@ -1,5 +1,3 @@
-![Table Extractor Icon](./icons/icon128.png)
-
 # Table Extractor — Extensão Chrome para exportar tabelas para Excel
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![GitHub issues](https://img.shields.io/github/issues/lagethomas/table-extractor)](https://github.com/lagethomas/table-extractor/issues) [![Repo size](https://img.shields.io/github/repo-size/lagethomas/table-extractor)](https://github.com/lagethomas/table-extractor)
